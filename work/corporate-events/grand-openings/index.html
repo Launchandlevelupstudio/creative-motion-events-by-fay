@@ -578,6 +578,63 @@ footer .chamber-badge img{height:90px;width:auto;max-width:none}
 .footer-services .h3{margin-bottom:8px}
 .footer-services a{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#8A847C;padding:4px 0}
 .footer-services a:hover{color:var(--black)}
+/* Certifications and registrations. Footer title uses thin gold rules; badges stay in one row. */
+.cert-block{margin:10px auto 0;max-width:42rem;width:100%}
+.cert-title{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 14px;max-width:100%;font-family:var(--serif,"Cormorant Garamond",Garamond,"Times New Roman",serif);font-weight:400;font-size:.98rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold,#A38443);line-height:1.3}
+.cert-rule{display:block;flex:1 1 24px;min-width:12px;max-width:64px;height:1px;background:currentColor}
+.cert-title-text{flex:0 1 auto;min-width:0;text-align:center}
+.cert-badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;list-style:none;margin:0;padding:0;width:100%}
+.cert-badges li{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:0 8px;text-align:center}
+.cert-badges li+li{border-left:1px solid rgba(163,132,67,.75)}
+.cert-icon{display:block;width:28px;height:28px;color:var(--gold,#A38443);flex:none}
+.cert-icon-md{width:40px;height:22px}
+.cert-icon *{fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cert-badges span{font-family:var(--sans,"Jost",-apple-system,"Segoe UI",sans-serif);font-size:.64rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#3a3531;line-height:1.3}
+.cert-cage,.cert-nowrap{white-space:nowrap}
+.cert-download{display:inline-flex;align-items:center;justify-content:center;gap:10px;max-width:100%;margin:18px auto 0;padding:15px 22px;background:#161311;color:var(--gold,#A38443);border:1px solid var(--gold,#A38443);font-family:var(--sans,"Jost",-apple-system,"Segoe UI",sans-serif);font-size:.66rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;line-height:1.35;text-align:center;transition:background .25s,color .25s}
+.cert-download span{color:inherit;letter-spacing:inherit;text-transform:inherit;line-height:inherit;font-size:inherit}
+.cert-dl{display:block;width:16px;height:16px;flex:none}
+.cert-dl path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cert-download:hover,.cert-download:focus-visible{background:var(--gold,#A38443);color:#161311}
+.cert-download:focus-visible{outline:2px solid var(--gold,#A38443);outline-offset:3px}
+#p-corporate .certifications{margin:42px 0 8px;padding:36px 8px 28px;border-top:1px solid var(--line,#DCD7CF);background:#F8F6F1;text-align:center;max-width:none;width:100%}
+#p-corporate .certifications .cert-title{font-size:clamp(1.02rem,2.1vw,1.55rem);letter-spacing:.2em;margin-bottom:26px}
+#p-corporate .certifications .cert-rule{max-width:72px}
+#p-corporate .certifications .cert-badges{max-width:820px;margin:0 auto}
+#p-corporate .certifications .cert-badges li{padding:0 16px;gap:12px}
+#p-corporate .certifications .cert-icon{width:36px;height:36px}
+#p-corporate .certifications .cert-icon-md{width:52px;height:29px}
+#p-corporate .certifications .cert-badges span{font-size:.72rem;letter-spacing:.12em}
+#p-corporate .certifications .cert-download{margin-top:28px;padding:16px 28px;font-size:.68rem;letter-spacing:.16em}
+@media(min-width:800px){
+  footer .cert-title{font-size:1.05rem;letter-spacing:.22em}
+  footer .cert-icon{width:32px;height:32px}
+  footer .cert-icon-md{width:46px;height:26px}
+  footer .cert-badges span{font-size:.68rem;letter-spacing:.11em}
+}
+@media(max-width:640px){
+  footer .cert-download,#p-corporate .certifications .cert-download{display:flex;width:100%}
+}
+@media(max-width:480px){
+  footer .cert-title{font-size:.72rem;letter-spacing:.05em;gap:8px;margin-bottom:12px}
+  footer .cert-rule{max-width:14px;flex-basis:10px;min-width:10px}
+  footer .cert-badges li{padding:0 2px;gap:6px}
+  footer .cert-icon{width:18px;height:18px}
+  footer .cert-icon-md{width:26px;height:15px}
+  footer .cert-badges span{font-size:.62rem;letter-spacing:.02em;line-height:1.3}
+  footer .cert-download{font-size:.62rem;letter-spacing:.045em;padding:13px 8px;gap:8px}
+  footer .cert-download span{min-width:0}
+  #p-corporate .certifications{margin-top:28px;padding:24px 0 20px}
+  #p-corporate .certifications .cert-title{font-size:.72rem;letter-spacing:.05em;gap:8px;margin-bottom:14px}
+  #p-corporate .certifications .cert-rule{max-width:14px;flex-basis:10px;min-width:10px}
+  #p-corporate .certifications .cert-badges li{padding:0 2px;gap:6px}
+  #p-corporate .certifications .cert-icon{width:18px;height:18px}
+  #p-corporate .certifications .cert-icon-md{width:26px;height:15px}
+  #p-corporate .certifications .cert-badges span{font-size:.62rem;letter-spacing:.02em;line-height:1.3}
+  #p-corporate .certifications .cert-download{font-size:.62rem;letter-spacing:.045em;padding:13px 8px}
+  #p-corporate .certifications .cert-download span{min-width:0}
+}
+
 .work-quote{max-width:40rem;margin:0 auto;font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.45}
 .work-quote cite{display:block;margin-top:8px;font-family:var(--sans);font-style:normal;font-size:.78rem;letter-spacing:.04em;color:var(--grey)}
 @media(max-width:720px){.home-proof-grid{grid-template-columns:1fr}.home-proof-grid img{height:200px}}
@@ -1108,6 +1165,28 @@ try{history.replaceState({page:id||""},"",next);}catch(e){}
     <a href="/event-design/">Event Design</a>
     <a href="/event-designer-frederick-md/">Frederick, MD</a>
   </nav>
+  <section class="cert-block" aria-labelledby="footerCertTitle">
+    <h2 id="footerCertTitle" class="cert-title"><span class="cert-rule" aria-hidden="true"></span><span class="cert-title-text">Our Certifications &amp; Registrations</span><span class="cert-rule" aria-hidden="true"></span></h2>
+    <ul class="cert-badges">
+      <li>
+        <svg class="cert-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.4v1.2"/><path d="M12 8.6 9.4 12.4 6.6 20.6h10.8L14.6 12.4 12 8.6z"/></svg>
+        <span><span class="cert-nowrap">Woman-Owned</span> <span class="cert-nowrap">Small Business</span></span>
+      </li>
+      <li>
+        <svg class="cert-icon cert-icon-md" viewBox="0 0 120 66.6" aria-hidden="true"><path d="M4 4L97.4 4L99.8 45L116 46.5L111.3 59.1L95.5 62.6L96.5 55.6L93.1 55.5L95.5 48.3L92.8 52L92 47.8L90.5 52.6L85.5 49.4L85 40.2L91.4 41.6L83.3 37.7L87.2 33.3L86.2 29.3L82.5 32.3L82.9 29.4L87.9 27.5L85 22.7L92 15.5L92.8 9.3L86.4 16L85.6 12.9L84.9 17.7L83 14.7L80.8 21.1L77.5 18.9L82.1 27.1L77.9 35L83.9 58.8L71.1 48.7L68.7 50.5L66.3 45.5L60.4 47.5L60.7 42L69 30.9L55 25L55.1 20.1L47.5 16.6L45.6 7.9L36.7 4.9L29.5 10.7L21.6 7.2Z"/></svg>
+        <span>Maryland Certified <span class="cert-nowrap">Small Business</span></span>
+      </li>
+      <li>
+        <svg class="cert-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.2" y="3.6" width="15.6" height="10.4" rx="1"/><path d="M2.6 16h18.8L19.6 19.2H4.4z"/></svg>
+        <span>SAM Registered<br><span class="cert-cage">(CAGE 27XR7)</span></span>
+      </li>
+      <!-- Future MBE badge will be added here. -->
+    </ul>
+    <a class="cert-download" href="https://drive.google.com/file/d/1ENGLAeEP3uNiWCoSBY9Qd9NHm1jVveGX/view" target="_blank" rel="noopener" aria-label="Download Capability Statement (PDF), opens in a new tab">
+      <svg class="cert-dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2v9"/><path d="M8.2 10.4 12 14.2l3.8-3.8"/><path d="M5 19h14"/></svg>
+      <span>Download Capability Statement (PDF)</span>
+    </a>
+  </section>
   <a class="chamber-badge" href="https://www.greaterbethesdachamber.org" target="_blank" rel="noopener">
     <img src="/images/badges/GBCC-Proud-Member-2026-Badge.png" alt="Greater Bethesda Chamber of Commerce Proud Member 2026" width="180" height="90" loading="lazy">
   </a>
