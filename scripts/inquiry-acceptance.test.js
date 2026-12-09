@@ -43,19 +43,36 @@ test('a saved copy counts only when the same entries can be read back', function
   assert.equal(inquiry.recoveryMatches('{', 'Contact', 'pending', fields), false);
 });
 
-test('both forms use the documented Formspark checkbox honeypot', function () {
+test('both forms use the Formspark _honeypot field, off-screen', function () {
   ['contact/index.html', 'annual-design-partnership/index.html', 'scripts/site.html'].forEach(function (file) {
     var html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
     var fields = html.match(/<input\b[^>]*name="_honeypot"[^>]*>/g) || [];
     assert.ok(fields.length >= 1, file);
     fields.forEach(function (tag) {
       assert.match(tag, /type="checkbox"/);
-      assert.match(tag, /style="display:none"/);
+      assert.match(tag, /class="hp-field"/);
       assert.match(tag, /tabindex="-1"/);
       assert.match(tag, /autocomplete="off"/);
+      assert.match(tag, /aria-hidden="true"/);
+      assert.doesNotMatch(tag, /display:\s*none/);
       assert.doesNotMatch(tag, /type="text"/);
     });
   });
+});
+
+test('name and event date checks block pasted pitches and bad dates', function () {
+  assert.equal(inquiry.nameIssue('Amina Cole', 'Enter your full name.'), '');
+  assert.equal(inquiry.nameIssue('   ', 'Enter your full name.'), 'Enter your full name.');
+  assert.equal(inquiry.nameIssue('Visit https://example.com for a planner', 'Enter your full name.'), 'Enter a name without a web address.');
+  assert.equal(inquiry.nameIssue('familyoffice.example.com is hiring', 'Enter your name.'), 'Enter a name without a web address.');
+  assert.equal(inquiry.nameIssue('A'.repeat(81), 'Enter your full name.'), 'Use 80 characters or fewer.');
+  assert.equal(inquiry.nameIssue('A'.repeat(80), 'Enter your full name.'), '');
+  assert.equal(inquiry.eventDateIssue('', false), 'Enter an event date.');
+  assert.equal(inquiry.eventDateIssue('June', false), 'Enter a real event date.');
+  assert.equal(inquiry.eventDateIssue('2026-02-31', false), 'Enter a real event date.');
+  assert.equal(inquiry.eventDateIssue('2026-10-15', true), 'Enter a real event date.');
+  assert.equal(inquiry.eventDateIssue('2026-10-15', false), '');
+  assert.equal(inquiry.isRealDate('2026-10-15'), true);
 });
 
 test('only an ambiguous draft for this form can be restored', function () {

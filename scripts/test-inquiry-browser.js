@@ -397,7 +397,8 @@ async function main() {
     document.getElementById('inquiry-email').value = 'amina@example.com';
     document.getElementById('inquiry-phone').value = '301-555-0100';
     document.getElementById('inquiry-event-type').selectedIndex = 1;
-    document.getElementById('inquiry-date').value = 'June';
+    document.getElementById('inquiry-date').value = '2026-10-15';
+    document.getElementById('inquiry-city').value = 'Reston, VA';
     document.getElementById('inquiry-guests').selectedIndex = 3;
     document.getElementById('inquiry-investment').selectedIndex = 3;
     document.getElementById('inquiry-honeypot').checked = true;
@@ -452,7 +453,7 @@ async function main() {
   await waitText('Formspark accepted this submission');
   check('one accepted contact post', posts.length === 1 && posts[0].url === ENDPOINT);
   const sent = JSON.parse(posts[0].body);
-  check('contact payload keeps labels, source, honeypot, and subject', sent.Source === 'Contact' && sent['Full name'] === 'Amina Cole' && sent.Email === 'amina@example.com' && sent['Tell us about your vision'] === 'Keep this vision' && sent._honeypot === '' && sent._email.subject === 'Contact inquiry' && sent._email.from === 'Creative Motion Events' && sent._replyto === 'amina@example.com' && !sent._cc && !sent._captcha && !sent._next);
+  check('contact payload keeps labels, source, honeypot, and subject', sent.Source === 'Contact' && sent['Full name'] === 'Amina Cole' && sent.Email === 'amina@example.com' && sent['Tell us about your vision'] === 'Keep this vision' && sent.event_date === '2026-10-15' && sent.event_city === 'Reston, VA' && sent.guest_count && sent.venue_status === 'Not booked yet' && sent._honeypot === '' && sent._email.subject === 'Contact inquiry' && sent._email.from === 'Creative Motion Events' && sent._replyto === 'amina@example.com' && !sent._cc && !sent._captcha && !sent._next);
   check('the echo matched this attempt and counted one lead', (await evaluate(leadsExpr('contact_inquiry'))) === 1 && sent.Attempt === JSON.parse(posts[0].body).Attempt);
   const hidden = await evaluate(`getComputedStyle(document.getElementById('inquiryForm')).display`);
   check('accepted contact form is hidden', hidden === 'none');
@@ -475,7 +476,8 @@ async function main() {
     document.getElementById('inquiry-name').value = 'Amina Cole';
     document.getElementById('inquiry-email').value = 'amina@example.com';
     document.getElementById('inquiry-event-type').selectedIndex = 1;
-    document.getElementById('inquiry-date').value = 'June';
+    document.getElementById('inquiry-date').value = '2026-10-15';
+    document.getElementById('inquiry-city').value = 'Reston, VA';
     document.getElementById('inquiry-guests').selectedIndex = 3;
     document.getElementById('inquiry-investment').selectedIndex = 3;
     document.getElementById('inquiry-vision').value = 'Keep this vision';
