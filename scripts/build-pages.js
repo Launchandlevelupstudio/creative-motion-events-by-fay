@@ -263,7 +263,7 @@ const routes = [
     id: 'contact',
     path: '/contact/',
     title: 'Request a Proposal | Creative Motion Events',
-    description: 'Request a proposal from Fayola Whyte-Manco. Email hello@creativemotionevents.com or call 301-337-7256.',
+    description: 'Request a proposal from Fayola Whyte-Manco. Use the inquiry form or call (301) 337-7256.',
     crumbs: [['Home', '/'], ['Contact', '/contact/']]
   }
 ];
@@ -298,7 +298,6 @@ function businessSchema() {
     url: ORIGIN + '/',
     logo: LOGO,
     image: BRAND_IMAGE,
-    email: 'hello@creativemotionevents.com',
     telephone: '+1-301-337-7256',
     foundingDate: '2017',
     slogan: 'Events with intention',

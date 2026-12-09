@@ -15,8 +15,40 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   var ENDPOINT = 'https://submit-form.com/BhrPePdn2';
   var FROM_NAME = 'Creative Motion Events';
+  var NAME_MAX = 80;
 
   var DRAFT_PREFIX = 'cme-inquiry-draft:';
+
+  function containsUrl(value) {
+    return /(?:https?:\/\/|www\.)/i.test(value) ||
+      /\b[a-z0-9][a-z0-9-]*\.(?:com|net|org|io|co|biz|info|us|uk|me|xyz|online|site|link|club|app|dev|ai|ly|ru|de|fr|ca|au|cc|tv)\b/i.test(value);
+  }
+
+  function nameIssue(value, emptyMessage) {
+    var name = String(value || '').trim();
+    if (!name) return emptyMessage || 'Enter your full name.';
+    if (name.length > NAME_MAX) return 'Use 80 characters or fewer.';
+    if (containsUrl(name)) return 'Enter a name without a web address.';
+    return '';
+  }
+
+  function isRealDate(value) {
+    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || '').trim());
+    if (!match) return false;
+    var year = Number(match[1]);
+    var month = Number(match[2]);
+    var day = Number(match[3]);
+    var date = new Date(Date.UTC(year, month - 1, day));
+    return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+  }
+
+  function eventDateIssue(value, badInput) {
+    if (badInput) return 'Enter a real event date.';
+    var text = String(value || '').trim();
+    if (!text) return 'Enter an event date.';
+    if (!isRealDate(text)) return 'Enter a real event date.';
+    return '';
+  }
 
   function validAttemptToken(token) {
     return typeof token === 'string' && /^[A-Za-z0-9]{20,32}$/.test(token);
@@ -146,21 +178,21 @@
       var email = field('inquiry-email').value.trim();
       var phone = field('inquiry-phone').value.trim();
       var eventType = field('inquiry-event-type').value;
+      var dateEl = field('inquiry-date');
+      var city = field('inquiry-city').value.trim();
       var guests = field('inquiry-guests').value;
-      var investment = field('inquiry-investment').value;
       var ok = true;
-      setError('inquiry-name', name ? '' : 'Enter your full name.');
-      if (!name) ok = false;
-      setError('inquiry-email', validEmail(email) ? '' : 'Enter a valid email address.');
-      if (!validEmail(email)) ok = false;
-      setError('inquiry-phone', (!phone || digits(phone) >= 7) ? '' : 'Enter a phone number with at least 7 digits, or leave it blank.');
-      if (phone && digits(phone) < 7) ok = false;
-      setError('inquiry-event-type', eventType ? '' : 'Choose an event type.');
-      if (!eventType) ok = false;
-      setError('inquiry-guests', guests ? '' : 'Choose an estimated guest count.');
-      if (!guests) ok = false;
-      setError('inquiry-investment', investment ? '' : 'Choose an anticipated investment.');
-      if (!investment) ok = false;
+      function fail(id, message) {
+        setError(id, message);
+        if (message) ok = false;
+      }
+      fail('inquiry-name', nameIssue(name, 'Enter your full name.'));
+      fail('inquiry-email', validEmail(email) ? '' : 'Enter a valid email address.');
+      fail('inquiry-phone', (!phone || digits(phone) >= 7) ? '' : 'Enter a phone number with at least 7 digits, or leave it blank.');
+      fail('inquiry-event-type', eventType ? '' : 'Choose an event type.');
+      fail('inquiry-date', eventDateIssue(dateEl.value, !!(dateEl.validity && dateEl.validity.badInput)));
+      fail('inquiry-city', city ? '' : 'Enter the event city.');
+      fail('inquiry-guests', guests ? '' : 'Choose an estimated guest count.');
       if (!ok) {
         var first = form.querySelector('[aria-invalid="true"]');
         if (first) first.focus();
@@ -168,7 +200,6 @@
       return ok;
     }
     function validatePartnership() {
-      var missing = form.querySelector('input[name="Contact Name"], input[name="Organization"], input[name="Work Email"], select[name="Events Per Year"]');
       var nodes = form.querySelectorAll('[required]');
       var first = null;
       for (var i = 0; i < nodes.length; i++) {
@@ -181,11 +212,36 @@
           el.removeAttribute('aria-invalid');
         }
       }
+      var nameInput = form.querySelector('[name="Contact Name"], [name="Full name"]');
+      var nameMessage = nameIssue(nameInput ? nameInput.value : '', 'Enter your name.');
+      if (nameInput && nameInput.id) setError(nameInput.id, nameMessage);
+      var dateInput = form.querySelector('input[type="date"], input[name="event_date"], input[name="Event date"]');
+      var dateMessage = '';
+      if (dateInput) {
+        dateMessage = eventDateIssue(dateInput.value, !!(dateInput.validity && dateInput.validity.badInput));
+        if (dateInput.id) setError(dateInput.id, dateMessage);
+      }
+      if (nameMessage && nameInput) {
+        nameInput.focus();
+        return false;
+      }
+      if (dateMessage && dateInput) {
+        dateInput.focus();
+        return false;
+      }
       if (first) {
         first.focus();
         return false;
       }
       return true;
+    }
+    function syncHeard() {
+      var heard = field('inquiry-heard');
+      var more = field('inquiry-heard-more');
+      if (!heard || !more) return;
+      var show = heard.value === 'Referral' || heard.value === 'Other';
+      more.disabled = !show;
+      if (!show) more.value = '';
     }
     function honeypotFilled() {
       var honey = field(config.honeypotId);
@@ -204,7 +260,7 @@
       var nodes = form.querySelectorAll('input, select, textarea');
       for (var i = 0; i < nodes.length; i++) {
         var el = nodes[i];
-        if (!el.name || el.name === '_honeypot' || el.name.indexOf('_email') === 0 || el.type === 'submit' || el.type === 'button') continue;
+        if (!el.name || el.disabled || el.name === '_honeypot' || el.name.indexOf('_email') === 0 || el.type === 'submit' || el.type === 'button') continue;
         if (el.type === 'checkbox') continue;
         data[el.name] = el.value;
       }
@@ -366,6 +422,8 @@
       showStatus('alert', "This browser couldn't read the saved entries. Nothing was restored, and nothing was sent.");
       opened = null;
     }
+    var heard = field('inquiry-heard');
+    if (heard) heard.addEventListener('change', syncHeard);
     if (opened) {
       applyDraft(opened.fields);
       var restored = opened.kind === 'pending'
@@ -373,6 +431,7 @@
         : messageFor(opened.kind, opened.status);
       showStatus('alert', restored);
     }
+    syncHeard();
   }
 
   return {
@@ -382,6 +441,9 @@
     mergeDescribedBy: mergeDescribedBy,
     readableDraft: readableDraft,
     recoveryMatches: recoveryMatches,
+    nameIssue: nameIssue,
+    eventDateIssue: eventDateIssue,
+    isRealDate: isRealDate,
     DRAFT_PREFIX: DRAFT_PREFIX,
     ENDPOINT: ENDPOINT,
     FROM_NAME: FROM_NAME
