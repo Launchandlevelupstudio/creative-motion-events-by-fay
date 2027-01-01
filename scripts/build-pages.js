@@ -47,8 +47,8 @@ const routes = [
   {
     id: 'home',
     path: '/',
-    title: 'Corporate Event Design & Production DC, MD & VA | Creative Motion',
-    description: 'Corporate event design & production in DC, Maryland & Northern Virginia. Galas, grand openings, brand activations.',
+    title: 'Corporate Event Design in DC, MD & VA | Creative Motion',
+    description: 'Corporate event design and production across DC, Maryland and Northern Virginia. Galas, grand openings, conferences and brand activations.',
     crumbs: []
   },
   {
@@ -72,8 +72,8 @@ const routes = [
   {
     id: 'corporate',
     path: '/corporate-events/',
-    title: 'Corporate Event Design & Production in DC, MD & Northern VA',
-    description: 'Galas, grand openings and conferences designed and produced by Fayola Whyte-Manco across DC, Maryland & Northern Virginia.',
+    title: 'Corporate Event Design & Production | DC, MD & VA',
+    description: 'Galas, grand openings, conferences and client receptions, designed and produced by Fayola Whyte-Manco for organizations across the DMV.',
     image: img('/images/pmi-wdc-2026/pmi-wdc-conference-general-session-jw-marriott-reston-ballroom.jpg'),
     imageAlt: 'PMI Washington DC Chapter general session at JW Marriott Reston Station: panel on white lounge seating before a branded stage, guests at navy-draped round tables with floral centerpieces',
     corporateService: true,
@@ -91,8 +91,8 @@ const routes = [
   {
     id: 'private',
     path: '/private-celebrations/',
-    title: 'Private Celebrations in DC, MD & VA | Creative Motion Events',
-    description: 'Milestone birthdays, anniversaries, engagement dinners, intimate dinners, and destination celebrations, designed with elegance and produced with calm.',
+    title: 'Private Celebrations in DC, MD & VA | Creative Motion',
+    description: 'Milestone birthdays, anniversaries and intimate dinners, designed with elegance and produced with calm, across DC, Maryland and Virginia.',
     image: img('/images/private/private-engagement-celebration-she-said-oui-tablescape.jpg'),
     imageAlt: 'Engagement celebration table with a black-and-white striped runner, hot-pink napkins, gold-beaded chargers, and a She Said Oui arch — Creative Motion Events',
     crumbs: [['Home', '/'], ['Private Celebrations', '/private-celebrations/']]
@@ -128,7 +128,7 @@ const routes = [
     id: 'work-corporate-grand-openings',
     path: '/work/corporate-events/grand-openings/',
     title: 'Grand Opening Event Design in DC, MD & VA | Creative Motion',
-    description: 'Grand openings and brand moments by Creative Motion Events, including Able Health Services in Hanover, Maryland, and PNC Bank in Wheaton, Maryland.',
+    description: 'Grand opening décor and ribbon cutting design for new locations across the DMV, with quick turnaround. See Able Health Services and PNC Bank.',
     image: img('/images/albums/pnc-grand-opening/pnc-bank-grand-opening-maryland-cover.jpg'),
     imageAlt: 'PNC Bank grand opening exterior and entry event design in Wheaton, Maryland by Creative Motion Events',
     crumbs: [['Home', '/'], ['Work', '/work/'], ['Corporate Events', '/work/corporate-events/'], ['Grand Openings', '/work/corporate-events/grand-openings/']]
